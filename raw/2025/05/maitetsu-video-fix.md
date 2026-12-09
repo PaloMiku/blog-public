@@ -2,13 +2,11 @@
 
 > 在 Arch Linux + GNOME 环境下用 Proton 9.0 运行 Steam 官方中文版《爱上火车 LastRun!!》时，人物线开场动画无法播放，改用 Proton GE 后反而黑屏卡死。参考 ProtonDB 上用户的建议，改用 Protontricks 为游戏容器安装缺失的 DirectShow 与 WMP9 组件；Flathub 用户还需用 Flatseal 开放文件系统权限，并可将源切换为上海交大或中科大镜像加速下载。修补完成后重启游戏，开场动画恢复正常播放，说明该方法能有效解决同类 Galgame 在 Proton 下视频组件缺失的问题。
 
-<Alert>
-
+::alert
 [本文类似版本](https://www.xiaoheihe.cn/app/bbs/link/153105496)个人首发于小黑盒，你在此看到的版本为基于小黑盒发布版本的二次修订版。
 
 本次修订版本发布于个人博客，目前仅在小黑盒和个人博客发布过本文。
-
-</Alert>
+::
 
 ## 前言
 
@@ -32,17 +30,13 @@
 
 使用第三方版本在 Deck 的 Gamescope 游戏桌面启动和切换也不方便和不美观。
 
-<Alert type="question">
-
-<Fragment slot="title">
-
+::alert{type="question"}
+#title
 值得注意！
 
-</Fragment>
-
-<Tip tip="似乎很多 Linux Galgame 玩家都使用它（雾）">笔者使用的 Linux 发行版为 Arch Linux</Tip>，桌面环境为 GNOME，后文教程也主要围绕其进行，对于其他发行版，大部分情况下也就是安装方式和软件包存在差异。
-
-</Alert>
+#default
+:tip[笔者使用的 Linux 发行版为 Arch Linux]{tip="似乎很多 Linux Galgame 玩家都使用它（雾）"}，桌面环境为 GNOME，后文教程也主要围绕其进行，对于其他发行版，大部分情况下也就是安装方式和软件包存在差异。
+::
 
 ## 安装 Protontricks
 
@@ -52,7 +46,8 @@
 
 对于 Arch Linux 且非 Flathub 用户来说，安装 Protontricks 相当简单，而且不需要额外的权限配置。
 
-<Copy code="sudo pacman -S protontricks" />
+::copy{code="sudo pacman -S protontricks"}
+::
 
 ### Flathub 安装
 
@@ -63,11 +58,13 @@
 我们可以通过以下指令为 Flatpak 切换中国大陆地区的下载源提高下载速度。
 ##### 上海交通大学
 
-<Copy code="sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub" />
+::copy{code="sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub"}
+::
 
 ##### 中国科学技术大学
 
-<Copy code="sudo flatpak remote-modify flathub --url=https://mirrors.ustc.edu.cn/flathub" />
+::copy{code="sudo flatpak remote-modify flathub --url=https://mirrors.ustc.edu.cn/flathub"}
+::
 
 #### 获取 Protontricks 和 Flatseal
 
@@ -81,8 +78,10 @@
 
 我们也可以通过以下命令从 Flatpak 安装程序：
 
-<Copy code="flatpak install flathub com.github.Matoking.protontricks" />
-<Copy code="flatpak install flathub com.github.tchx84.Flatseal" />
+::copy{code="flatpak install flathub com.github.Matoking.protontricks"}
+::
+::copy{code="flatpak install flathub com.github.tchx84.Flatseal"}
+::
 
 ![](https://blog-files.101045700.xyz/MaitetsuVideoFix/Sh_Protontricks.webp)
 
@@ -110,11 +109,9 @@
 
 在此处我们选择“安装Windows DLL 或组件”来为游戏安装缺失的相关组件，以爱上火车为例，需要安装 DirectShow 和 WMP9 组件来修补视频播放。
 
-<Alert>
-
+::alert
 如果下载组件失败，你可能需要配置海外网络环境。
-
-</Alert>
+::
 
 选定完需要修补的组件后，单击“确定“开始修补安装，期间可能会弹窗和出现安装页面，全部遵循其标准顺序确定或安装。
 

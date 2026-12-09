@@ -2,17 +2,15 @@
 
 > 《痴情哥哥与病弱妹妹的乡间生活》Steam 版在 Linux/Steam Deck 上启动时会报错，原因是 Wine/Proton 对 Krkr2 引擎游戏兼容不佳，直接使用 Wine 运行同样可能崩溃。解决办法是先用 Protontricks 给该游戏安装 WMP11（或 WMP9）修补媒体组件，再从 vnwiki 下载 d2d1.dll 补丁放入游戏根目录，并在 Steam 启动项加入 WINEDLLOVERRIDES="d2d1.dll=n,b" %command%。按此配置后游戏可正常启动运行，作者同时提醒 WMP 版本差异可能影响游戏内视频播放，并把相关经验与《爱上火车》的修复方法互相参照。
 
-<Alert>
-
+::alert
 本文是为解决游戏的 Steam 版运行问题特化写的文章，如果你是其他版本或其他方式运行可以参照[本文参考的原 Wiki 资料](https://www.vnwiki.xyz/visual-novels/sickly-sister.html)去解决。
-
-</Alert>
+::
 
 ## 前言
 
 最近《痴情哥哥与病弱妹妹的乡间生活》在 HIKARIFIELD 的推动下在 Steam 正式发售了，说实话还是有些意外的。
 
-我个人 <Tip tip="喜欢他们作品但还不够了解他们，正所谓“半个粉丝”">也算妹抱社和其前身 Lose 的半个粉丝</Tip>了，在之前听说此游戏的相关消息和发售信息后，还是比较喜欢和期待的，但当时获取 DLSite 版本后发现在 Linux 上无法正常游玩，当时个人也不想为此大动干戈使用 Windows ，所以最后干脆就没玩。
+我个人 :tip[也算妹抱社和其前身 Lose 的半个粉丝]{tip="喜欢他们作品但还不够了解他们，正所谓“半个粉丝”"}了，在之前听说此游戏的相关消息和发售信息后，还是比较喜欢和期待的，但当时获取 DLSite 版本后发现在 Linux 上无法正常游玩，当时个人也不想为此大动干戈使用 Windows ，所以最后干脆就没玩。
 
 最近看到 Steam 版正式上线了，从 HIKARIFIELD 官网购入了双平台版本支持一下，也觉得都上 Steam 了，应该对 Steamdeck 等 Linux 在内应该有改变和优化了...吧？然后事实证明还是我天真了，打开之后成功赏给了我跟 DLSite 版差不多的报错。
 
@@ -32,11 +30,9 @@
 
 所以有大佬为解决 Wine 下的 Krkr2 的引擎问题而制作了补丁，打上补丁再配上运行配置，基本就可以正常打开了，但事实是后面可能还会遇到报错问题（Proton 环境下），例如上图。
 
-<Alert>
-
+::alert
 此处存在争议，也有说法是使用 WMP9 （Windows Media Player 9），都可以正常运行游戏，但版本不同貌似会影响游戏内视频播放，我个人是选择 WMP9。
-
-</Alert>
+::
 
 目前可参考的解决办法是安装 Protontricks 后修补 WMP11 （Windows Media Player 11） 后即可。
 
@@ -51,7 +47,8 @@ protontricks 3682050 wmp11
 protontricks 3682050 wmp9
 ```
 
-<LinkBanner banner="https://blog-files.101045700.xyz/MaitetsuVideoFix/Home.webp" title="《爱上火车》在 Linux 下的视频播放修复" description="本文介绍了《爱上火车》系列在 Linux Proton 环境下播放游戏内视频的修复" link="/2025/05/maitetsu-video-fix" />
+::link-banner{banner="https://blog-files.101045700.xyz/MaitetsuVideoFix/Home.webp" title="《爱上火车》在 Linux 下的视频播放修复" description="本文介绍了《爱上火车》系列在 Linux Proton 环境下播放游戏内视频的修复" link="/2025/05/maitetsu-video-fix"}
+::
 
 ### 下载补丁和安装
 

@@ -12,11 +12,9 @@
 
 ## 安装组件
 
-<Alert>
-
+::alert
 只恢复了游戏桌面下的游戏内 Steam Input 输入，且需要强制降级部分组件，请注意！
-
-</Alert>
+::
 
 安装`ibus`和`ibus-pinyin`以及`ibus-anthy`
 
